@@ -48,6 +48,7 @@
 - 5.1.7: ClientAlive values anchored, greater than zero
 - 5.1.16, 5.1.17: MaxAuthTries and MaxSessions ranges corrected
 - 5.2.2: !use_pty check replaces always-pass sudoers.d test
+- 5.2.4: ubtu22cis_sudoers_exclude_nopasswd_list users excluded, commented lines ignored
 - 5.2.6: timestamp_timeout 0-15 accepted
 - 5.2.7: su group lookup anchored
 - 5.3.3.1.1: deny range per benchmark
@@ -76,7 +77,7 @@
 - 7.2.2: empty password pattern fixed
 - 7.2.9: interactive users from valid shells
 - 7.2.10: dot files checked in every interactive home
-- 1.7.1, 5.3.2.x, 5.3.3.3.x, 5.3.3.4.1, 5.4.2.2, 5.4.2.7, 5.4.2.8, 7.2.10: skip with a reason when disruption_high is false
+- 1.7.1, 5.3.2.x, 5.3.3.3.x, 5.3.3.4.1, 5.4.2.7, 5.4.2.8, 7.2.10: skip with a reason when disruption_high is false
 - 2.1.21: listening port match ends at the port
 - 3.1.1: ipv6.disable=0 on a kernel line fails
 - 3.1.1, 6.2.1.3, 6.2.1.4: memtest entries ignored

@@ -748,6 +748,11 @@ ubtu22cis_pass:
 # existing users only changed when disruption_high is true
 ubtu22cis_disruption_high: true
 
+## 5.2.4 users the role leaves with NOPASSWD in sudoers
+ubtu22cis_sudoers_exclude_nopasswd_list:
+  - ec2-user
+  - vagrant
+
 # set sugroup if differs from wheel
 ubtu22cis_sugroup: nosugroup
 
