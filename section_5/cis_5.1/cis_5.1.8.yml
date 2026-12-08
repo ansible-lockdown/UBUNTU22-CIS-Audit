@@ -5,11 +5,11 @@
 file:
   sshd_disableforwarding:
     title: 5.1.8 | Ensure sshd DisableForwarding is enabled
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
-    - 'DisableForwarding yes'
-    - '!/^DisableForwarding no/'
+    - '/(?i)^\s*DisableForwarding\s+yes\s*$/'
+    - '!/(?i)^\s*DisableForwarding\s+no\b/'
     - '!/(?i)^X11Forwarding yes/'
     meta:
       server: 2

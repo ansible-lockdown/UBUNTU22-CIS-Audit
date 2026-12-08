@@ -6,6 +6,8 @@
 service:
   systemd-journal-upload.service:
     title: 6.1.1.2.3 | Ensure systemd-journal-upload is enabled and active
+    skip: {{ ne .Vars.ubtu22cis_syslog "journald" }}
+    skip-reason: ubtu22cis_syslog is not journald
     running: true
     enabled: true
     meta:

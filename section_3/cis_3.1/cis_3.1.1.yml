@@ -6,12 +6,13 @@
      {{ if eq .Vars.ubtu22cis_ipv6_disable "grub" }}
 command:
   grub_ipv6:
-    title: 3.1.1 | Ensure IPv6 status is identified | via grub boot
-    exec: grep -i "^[^#]\s.*ipv6" /boot/grub/grub.cfg
+    title: 3.1.1 | Ensure IPv6 status is identified | every grub.cfg linux line
+    exec: |
+      find /boot -type f -name 'grub.cfg' -exec awk '/^[[:space:]]*linux[[:space:]]+[^[:space:]]*vmlinuz/ { print (($0 ~ /[[:space:]]ipv6\.disable=1([[:space:]]|$)/ && $0 !~ /[[:space:]]ipv6\.disable=0([[:space:]]|$)/) ? "OK: " : "FAIL: ") $2 }' {} +
     exit-status: 0
     stdout:
-    - '/^\s*linux.*ipv6.disable=1/'
-    - '!/ipv6.disable=0/'
+    - '/^OK: /'
+    - '!/^FAIL: /'
     meta:
       server: 1
       workstation: 1
@@ -20,11 +21,11 @@ command:
       - CM-7
   ipv6_etc_default_grub:
     title: 3.1.1 | Ensure IPv6 status is identified | default grub
-    exec: grep -i "GRUB_CMDLINE_LINUX=.*ipv6" /etc/default/grub
+    exec: grep -E '^\s*GRUB_CMDLINE_LINUX=' /etc/default/grub
     exit-status: 0
     stdout:
-    - '/^GRUB_CMDLINE_LINUX=.*ipv6.disable=1/'
-    - '!/ipv6.disable=0/'
+    - '/^\s*GRUB_CMDLINE_LINUX=.*\bipv6\.disable=1\b/'
+    - '!/\bipv6\.disable=0\b/'
     meta:
       server: 1
       workstation: 1

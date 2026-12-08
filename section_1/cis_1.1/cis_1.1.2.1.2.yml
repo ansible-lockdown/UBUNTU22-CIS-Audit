@@ -4,7 +4,9 @@
   {{ if .Vars.ubtu22cis_rule_1_1_2_1_2 }}
 mount:
   tmp_options_nodev:
-    title:  1.1.2.1.2 | Ensure nodev option set on /tmp partition
+    title: 1.1.2.1.2 | Ensure nodev option set on /tmp partition
+    skip: {{ not .Discovered.tmp_mounted }}
+    skip-reason: /tmp is not a separate partition or tmpfs
     mountpoint: /tmp
     exists: true
     opts:
@@ -16,14 +18,21 @@ mount:
       - 1.1.2.1.2
       NIST800-53R5: CM-7
       CCI: CCI-001764
-file:
-  tmp_fstab_nodev_options:
-     title: 1.1.2.1.2 | Ensure nodev option set on /tmp partition
-     exists: true
-     path: /etc/fstab
-     contents:
-     - '/\s\/tmp.*nodev.*/'
-     meta:
+command:
+  tmp_nodev_persistent_options:
+    title: 1.1.2.1.2 | Ensure nodev option set on /tmp partition | persistent config
+    skip: {{ not .Discovered.tmp_mounted }}
+    skip-reason: /tmp is not a separate partition or tmpfs
+    exec: |
+      if [ "$(systemctl show tmp.mount -p SourcePath --value)" = "/etc/fstab" ]; then
+        findmnt --fstab -n -o OPTIONS /tmp
+      else
+        systemctl cat tmp.mount 2>/dev/null | sed -n 's/^Options=//p' | tail -n 1
+      fi
+    exit-status: 0
+    stdout:
+    - '/\bnodev\b/'
+    meta:
       server: 1
       workstation: 1
       CIS_ID:

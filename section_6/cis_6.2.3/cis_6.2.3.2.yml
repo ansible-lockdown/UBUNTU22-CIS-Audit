@@ -5,11 +5,11 @@
 command:
   auditd_sudo_actions:
     title: 6.2.3.2 | Ensure actions as another user are always logged | Config
-    exec: grep user_emulation /etc/audit/rules.d/*.rules
+    exec: grep -h user_emulation /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '/.*:-a always,exit -F arch=b64 -C euid!=uid -F auid!=(unset|4294967295|-1) -S execve -k user_emulation/'
-    - '/.*:-a always,exit -F arch=b32 -C euid!=uid -F auid!=(unset|4294967295|-1) -S execve -k user_emulation/'
+    - '/^\s*-a always,exit -F arch=b64 -C euid!=uid -F auid!=(unset|4294967295|-1) -S execve -k user_emulation/'
+    - '/^\s*-a always,exit -F arch=b32 -C euid!=uid -F auid!=(unset|4294967295|-1) -S execve -k user_emulation/'
     meta:
       server: 2
       workstation: 2

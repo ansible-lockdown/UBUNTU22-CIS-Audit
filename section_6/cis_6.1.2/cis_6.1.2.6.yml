@@ -6,6 +6,8 @@
 command:
   remote_syslog:
     title: 6.1.2.6 | Ensure rsyslog is configured to send logs to a remote log host
+    skip: {{ ne .Vars.ubtu22cis_syslog "rsyslog" }}
+    skip-reason: ubtu22cis_syslog is not rsyslog
     exec: 'grep -E "action.*omfwd.*target" /etc/rsyslog.conf /etc/rsyslog.d/*.conf'
     exit-status:
       or:

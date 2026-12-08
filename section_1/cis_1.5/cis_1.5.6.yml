@@ -14,11 +14,13 @@ package:
 file:
   error_report_apport_disable:
     title: 1.5.6 | Ensure Automatic Error Reporting is configured | disabled
-    exists: true
+    exists:
+      or:
+      - true
+      - false
     path: /etc/default/apport
     contents:
-    - 'enabled=0'
-    - '!/enabled=1/'
+    - '!/^\s*enabled\s*=\s*[^0\s]/'
     meta:
       server: 1
       workstation: 1

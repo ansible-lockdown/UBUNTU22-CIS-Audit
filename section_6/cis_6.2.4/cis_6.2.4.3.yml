@@ -5,7 +5,7 @@
 command:
   audit_logfile_group_setting:
     title: 6.2.4.3 | Ensure audit log files group owner is configured
-    exec: grep log_group /etc/audit/audit* | awk '{ print $NF }'
+    exec: grep -Ph -- '^\h*log_group\h*=' /etc/audit/auditd.conf | awk -F= '{ gsub(/[[:space:]]/, "", $2); print $2 }' | tail -n 1
     exit-status: 0
     stdout:
     - '/^(adm|root)$/'

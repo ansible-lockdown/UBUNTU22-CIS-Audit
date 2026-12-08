@@ -6,6 +6,8 @@
 package:
   gdm3:
     title: 1.7.1 | Ensure GDM is removed
+    skip: {{ not .Vars.ubtu22cis_disruption_high }}
+    skip-reason: ubtu22cis_disruption_high is false, remediation not applied
     installed: false
     meta:
       server: 2

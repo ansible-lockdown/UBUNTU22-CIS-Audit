@@ -6,6 +6,8 @@
 package:
   systemd-journal-remote:
     title: 6.1.1.2.1 | Ensure systemd-journal-remote is installed
+    skip: {{ ne .Vars.ubtu22cis_syslog "journald" }}
+    skip-reason: ubtu22cis_syslog is not journald
     installed: true
     meta:
       server: 1

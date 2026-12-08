@@ -1,17 +1,17 @@
 ---
 
-{{ if .Vars.ubtu22cis_level_2 }}
+{{ if or (and (eq .Vars.system_type "Server") .Vars.ubtu22cis_level_1) (and (eq .Vars.system_type "Workstation") .Vars.ubtu22cis_level_2) }}
   {{ if .Vars.ubtu22cis_desktop_required }}
     {{ if .Vars.ubtu22cis_rule_1_7_6 }}
 file:
   gnome_automount_disable:
     title: 1.7.6 | Ensure GDM automatic mounting of removable media is disabled
-    path: /etc/dconf/db/local.d/00-media-automount
+    path: /etc/dconf/db/{{ .Vars.ubtu22cis_dconf_db_name }}.d/00-media-automount
     exists: true
     contents:
-    - '/^[org/gnome/desktop/media-handling]/'
-    - '/^automount=false/'
-    - '/^automount-open=false/'
+    - '/^\[org\/gnome\/desktop\/media-handling\]$/'
+    - '/^automount=false$/'
+    - '/^automount-open=false$/'
     meta:
       server: 1
       workstation: 2

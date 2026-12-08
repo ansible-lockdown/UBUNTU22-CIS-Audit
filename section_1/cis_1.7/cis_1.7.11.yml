@@ -3,13 +3,16 @@
 {{ if .Vars.ubtu22cis_level_2 }}
   {{ if .Vars.ubtu22cis_desktop_required }}
     {{ if .Vars.ubtu22cis_rule_1_7_11 }}
-file:
-  /etc/gdm/custom.conf:
+command:
+  gdm_xwayland_config:
     title: 1.7.11 | Ensure Xwayland is configured
-    path: /etc/gdm/custom.conf
-    exists: true
-    contents:
-      match-regexp: '!/^\[daemon\]\nWaylandEnable\s*=\s*false/'
+    exec: |
+      for f in /etc/gdm3/custom.conf /etc/gdm/custom.conf; do [ -f "$f" ] && awk '/^[[:space:]]*\[/{d=0} /^[[:space:]]*\[daemon\][[:space:]]*$/{d=1; next} d && tolower($0) ~ /^[[:space:]]*waylandenable[[:space:]]*=/{v=tolower($0); sub(/^[^=]*=[[:space:]]*/, "", v); sub(/[[:space:]]+$/, "", v); print ((v == "false") ? "OK: " : "FAIL: ") FILENAME ": " $0}' "$f"; done; echo check_done
+    exit-status: 0
+    stdout:
+    - '/^OK: /'
+    - '!/^FAIL:/'
+    - '/^check_done$/'
     meta:
       server: 2
       workstation: 2

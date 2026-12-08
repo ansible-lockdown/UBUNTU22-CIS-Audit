@@ -5,6 +5,8 @@
 command:
   forward_journald_conf:
     title: 6.1.2.3 | Ensure journald is configured to send logs to rsyslog
+    skip: {{ ne .Vars.ubtu22cis_syslog "rsyslog" }}
+    skip-reason: ubtu22cis_syslog is not rsyslog
     exec: 'systemd-analyze cat-config systemd/journald.conf | grep -Pi -- ''^\h*ForwardToSyslog\h*='' | tail -n 1'
     exit-status: 0
     stdout:

@@ -5,7 +5,7 @@
 file:
   ssh_empty_passwd:
     title: 5.1.19 | Ensure sshd PermitEmptyPasswords is disabled
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
     - '/(?i)^PermitEmptyPasswords no/'

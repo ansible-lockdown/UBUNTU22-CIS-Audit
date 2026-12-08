@@ -1,16 +1,20 @@
 ---
 
-{{ if .Vars.ubtu22cis_level_2 }}
+{{ if or (and (eq .Vars.system_type "Server") .Vars.ubtu22cis_level_1) (and (eq .Vars.system_type "Workstation") .Vars.ubtu22cis_level_2) }}
   {{ if .Vars.ubtu22cis_desktop_required }}
     {{ if .Vars.ubtu22cis_rule_1_7_7 }}
-file:
+command:
   gnome_automount_lock:
     title: 1.7.7 | Ensure GDM disabling automatic mounting of removable media is not overridden
-    path: /etc/dconf/db/local.d/locks/00-automount_lock
-    exists: true
-    contents:
-    - '^/\/org\/gnome\/desktop\/media-handling\/automount/'
-    - '^/\/org\/gnome\/desktop\/media-handling\/automount-open/'
+    exec: |
+      for l_key in automount automount-open; do
+        if grep -Psiq -- "^\h*(/org/gnome/desktop/media-handling/${l_key}|${l_key}\h*=\h*false)\h*$" /etc/dconf/db/{{ .Vars.ubtu22cis_dconf_db_name }}.d/locks/* 2>/dev/null; then echo "OK: ${l_key}"; else echo "FAIL: ${l_key} not locked"; fi
+      done
+    exit-status: 0
+    stdout:
+    - '/^OK: automount$/'
+    - '/^OK: automount-open$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 2

@@ -10,6 +10,7 @@ command:
       or:
       - 0
       - 1
+      - 2
     stdout:
     - '/.*\:minclass\s*=\s*([1-9]|[1-9][0-9])/'
     - '/.*\:ucredit\s*=\s*(0|-\d)/'

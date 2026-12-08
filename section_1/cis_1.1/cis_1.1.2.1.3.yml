@@ -5,6 +5,8 @@
 mount:
   tmp_nosuid_options:
     title: 1.1.2.1.3 | Ensure nosuid option set on /tmp partition
+    skip: {{ not .Discovered.tmp_mounted }}
+    skip-reason: /tmp is not a separate partition or tmpfs
     mountpoint: /tmp
     exists: true
     opts:
@@ -16,14 +18,21 @@ mount:
       - 1.1.2.1.3
       NIST800-53R5: CM-7
       CCI: CCI-001764
-file:
-  tmp_fstab_nosuid_options:
-     title: 1.1.2.1.3 | Ensure nosuid option set on /tmp partition
-     exists: true
-     path: /etc/fstab
-     contents:
-     - '/\s\/tmp.*nosuid.*/'
-     meta:
+command:
+  tmp_nosuid_persistent_options:
+    title: 1.1.2.1.3 | Ensure nosuid option set on /tmp partition | persistent config
+    skip: {{ not .Discovered.tmp_mounted }}
+    skip-reason: /tmp is not a separate partition or tmpfs
+    exec: |
+      if [ "$(systemctl show tmp.mount -p SourcePath --value)" = "/etc/fstab" ]; then
+        findmnt --fstab -n -o OPTIONS /tmp
+      else
+        systemctl cat tmp.mount 2>/dev/null | sed -n 's/^Options=//p' | tail -n 1
+      fi
+    exit-status: 0
+    stdout:
+    - '/\bnosuid\b/'
+    meta:
       server: 1
       workstation: 1
       CIS_ID:

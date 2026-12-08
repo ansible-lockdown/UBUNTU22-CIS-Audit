@@ -3,13 +3,15 @@
 {{ if .Vars.ubtu22cis_level_1 }}
   {{ if .Vars.ubtu22cis_desktop_required }}
     {{ if .Vars.ubtu22cis_rule_1_7_9 }}
-file:
+command:
   gdm_autorun_lock:
     title: 1.7.9 | Ensure GDM autorun-never is not overridden
-    path: /etc/dconf/db/local.d/locks/00-autorun_lock
-    exists: true
-    contents:
-    - '^/\/org\/gnome\/desktop\/media-handling\/autorun-never/'
+    exec: |
+      if grep -Psiq -- "^\h*(/org/gnome/desktop/media-handling/autorun-never|autorun-never\h*=\h*true)\h*$" /etc/dconf/db/{{ .Vars.ubtu22cis_dconf_db_name }}.d/locks/* 2>/dev/null; then echo "OK: autorun-never"; else echo "FAIL: autorun-never not locked"; fi
+    exit-status: 0
+    stdout:
+    - '/^OK: autorun-never$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1

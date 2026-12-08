@@ -8,10 +8,12 @@ command:
     exit-status:
       or:
       - 0
+      - 1
       - 2
-    exec: 'grep -E "\*.*hard.*core.*0" /etc/security/limits.conf /etc/security/limits.d/*'
+    exec: grep -Ps -- '^\h*\*\h+hard\h+core\b' /etc/security/limits.conf /etc/security/limits.d/*
     stdout:
-    - '/^\/etc\/security\/limits\.(conf|d\/[^:]+\.conf):\s*\*\s+hard\s+core\s+0(\s|$)/'
+    - '/^\/etc\/security\/limits\.(conf|d\/[^:]+):\s*\*\s+hard\s+core\s+0\s*$/'
+    - '!/:\s*\*\s+hard\s+core\s+([^0\s]|0\S)/'
     meta:
       server: 1
       workstation: 1

@@ -5,10 +5,10 @@
 command:
   chacl_module_cnf:
     title: 6.2.3.17 | Ensure successful and unsuccessful attempts to use the chacl command are collected | Config
-    exec: grep chacl /etc/audit/rules.d/*.rules
+    exec: grep -h chacl /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '/-a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=(unset|4294967295|-1) -k perm_chng/'
+    - '/^\s*-a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|4294967295|-1) -k perm_chng/'
     meta:
       server: 2
       workstation: 2
@@ -23,7 +23,7 @@ command:
     exec: auditctl -l | grep chacl
     exit-status: 0
     stdout:
-    - '/-a always,exit -S all -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=(unset|4294967295|-1) -F key=perm_chng/'
+    - '/-a always,exit -S all -F path=/usr/bin/chacl -F perm=x -F auid>={{ .Vars.min_int_uid }} -F auid!=(unset|4294967295|-1) -F key=perm_chng/'
     meta:
       server: 2
       workstation: 2

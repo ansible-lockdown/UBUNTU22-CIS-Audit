@@ -7,6 +7,8 @@
 command:
   local_syslog_module:
     title: 6.1.2.7 | Ensure rsyslog is not configured to receive logs from a remote client | module
+    skip: {{ ne .Vars.ubtu22cis_syslog "rsyslog" }}
+    skip-reason: ubtu22cis_syslog is not rsyslog
     exec: grep "imtcp" /etc/rsyslog.conf /etc/rsyslog.d/*.conf | grep -Ev ":#|port="
     exit-status:
       or:
@@ -27,6 +29,8 @@ command:
       - CM-6
   local_syslog_input:
     title: 6.1.2.7 | Ensure rsyslog is not configured to receive logs from a remote client | server/port
+    skip: {{ ne .Vars.ubtu22cis_syslog "rsyslog" }}
+    skip-reason: ubtu22cis_syslog is not rsyslog
     exec: grep -E "imtcp\" port|InputTCPServerRun" /etc/rsyslog.conf /etc/rsyslog.d/*.conf | grep -v ":#"
     exit-status:
       or:

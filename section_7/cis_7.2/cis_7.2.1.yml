@@ -8,7 +8,7 @@ file:
     path: /etc/passwd
     exists: true
     contents:
-    - '/^.*:x:/'
+    - '!/^[^:]*:([^x:]|x[^:]|:)/'
     meta:
       server: 1
       workstation: 1

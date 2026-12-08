@@ -1,4 +1,4 @@
-# Ubuntu 22.04 Goss config
+# Ubuntu 22.04 Syver config
 
 ## Overview
 
@@ -10,15 +10,15 @@ This is configured in a directory structure level.
 
 This could do with further testing but sections 1.x should be complete
 
-Goss is run based on the goss.yml file in the top level directory. This specifies the configuration.
+The audit is run by syver based on the goss.yml file in the top level directory. This specifies the configuration.
 
 ## Requirements
 
-You must have [goss](https://github.com/krameff/goss/) >= 0.5.0 available to your host you would like to test.
+You must have [syver](https://github.com/krameff/syver) >= 0.20.0 (signed and regularly updated) available to the host you would like to test.
 
 You must have sudo/root access to the system as some commands require privilege information.
 
-Assuming you have already clone this repository you can run goss from where you wish.
+Assuming you have already cloned this repository you can run syver from where you wish.
 
 Please refer to the audit documentation for usage.
 
@@ -37,8 +37,15 @@ Which will:
 
 On our [Discord Server](https://www.lockdownenterprise.com/discord) to ask questions, discuss features, or just chat with other Ansible-Lockdown users
 
+## Contributing
+
+Bug reports and feature requests are welcome from everyone, please raise an issue.
+
+Pull requests are accepted from approved contributors only. To be onboarded, join the [Discord Server](https://www.lockdownenterprise.com/discord) and request contributor access. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full process.
+
 ## further information
 
 - [ReadtheDocs](https://ansible-lockdown.readthedocs.io/en/stable/)
-- [goss documentation](https://github.com/krameff/goss/blob/master/README.md)
+- [Syver documentation](https://syver.readthedocs.io/en/latest/)
+- [goss vs Syver](https://syver.readthedocs.io/en/latest/goss-vs-syver/)
 - [CIS standards](https://www.cisecurity.org)

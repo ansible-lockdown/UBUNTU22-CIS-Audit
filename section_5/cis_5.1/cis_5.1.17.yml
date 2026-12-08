@@ -3,11 +3,11 @@
 file:
   ssh_maxsessions:
     title: 5.1.17 | Ensure sshd MaxSessions is configured
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
-    - '/(?i)^MaxSessions ([2-9]|10)/'
-    - '!/(?i)^MaxSessions (1|1[1-9]|[2-9][0-9]|[1-9]{3,})$/'
+    - '/(?i)^\s*MaxSessions\s+([1-9]|10)\s*$/'
+    - '!/(?i)^\s*MaxSessions\s+(1[1-9]|[2-9][0-9]|[1-9][0-9]{2,})\b/'
     meta:
       server: 1
       workstation: 1

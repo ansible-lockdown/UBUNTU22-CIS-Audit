@@ -5,7 +5,7 @@
 file:
   ssh_permit_root:
     title: 5.1.20 | Ensure sshd PermitRootLogin is disabled
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
     - '/(?i)^PermitRootLogin no/'

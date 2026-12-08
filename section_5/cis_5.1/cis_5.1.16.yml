@@ -5,11 +5,11 @@
 file:
   sshd_authtries:
     title: 5.1.16 | Ensure sshd MaxAuthTries is configured
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
-    - '/(?i)maxauthtries [1-4]/'
-    - '!/(?i)maxauthtries ([5-9]|[1-9]{2,})/'
+    - '/(?i)^\s*MaxAuthTries\s+[1-4]\s*$/'
+    - '!/(?i)^\s*MaxAuthTries\s+([5-9]|[1-9][0-9]+)\b/'
     meta:
       server: 1
       workstation: 1

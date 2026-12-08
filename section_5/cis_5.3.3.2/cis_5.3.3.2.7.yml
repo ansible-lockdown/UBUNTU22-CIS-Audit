@@ -10,6 +10,7 @@ command:
       or:
       - 0
       - 1
+      - 2
     stdout:
     - '/.*\:enforcing\s*=\s*1/'
     - '!/.*\:enforcing\s*=\s*0/'

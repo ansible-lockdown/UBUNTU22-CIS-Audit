@@ -2,6 +2,86 @@
 
 ## CIS Benchmark 3.0.0
 
+## December 2026 - QA fixes
+
+- syver 0.20.0 minimum
+- run_audit.sh: os-release fallbacks, syver default binary path
+- goss.yml: partition discovery block
+- goss.yml: section 6.1.x included for journald and rsyslog
+- vars/CIS.yml: system_type, min_int_uid, sshd_config_file, sshd_limited, gui
+- vars/CIS.yml: sshd aliveinterval 15, denyusers nobody, banner text
+- CONTRIBUTING.md added, README Contributing section
+- README: syver config and links
+- 1.1.2.x: mount option tests skip with a reason when the partition is absent
+- 1.1.2.x: fstab option regexps anchored
+- 1.1.2.1.2-4: /tmp options read from tmp.mount when not in fstab
+- 1.1.1.9, 1.1.1.11, 1.7.6, 1.7.7, 2.1.1, 2.1.2, 2.1.11, 3.1.3: audit gates follow the Server level
+- 1.3.1.2: audit checks apparmor=0 absent only
+- 1.5.6: apport defaults file optional once the package is removed
+- 1.6.1: banner trimmed and split per line; dynamic motd check matches active lines only
+- 1.7.4, 1.7.6, 1.7.8: dconf headers escaped, db name from variable
+- 1.7.4: idle-delay range 1-900
+- 1.7.5, 1.7.7, 1.7.9: locks checked per key in any lock file
+- 1.7.8: autorun-never key typo
+- 1.7.10: XDMCP check scoped to the xdmcp block
+- 1.7.11: Wayland check reads the daemon block
+- 2.1.2: avahi-daemon package
+- 2.1.4: named.service mask path
+- 2.1.6: vsftpd package
+- 2.1.10: ypserv.service mask path
+- 2.1.16: tftp.socket test removed
+- 2.1.18: nginx-plus package test
+- 2.1.20: skip when an X server or desktop is required
+- 2.1.21: skip on mail servers, ports 25/465/587, postconf inet_interfaces, title
+- 3.1.1: every grub.cfg linux line checked for ipv6.disable=1
+- 3.1.2: wireless driver modules checked
+- 3.2.1-3.2.4: deny-list tests
+- 1.7.2, 1.7.3: gdm profile and gdm.d keyfiles checked
+- 1.7.4: lock-enabled and user profile checked
+- 1.7.5: lock-enabled lock checked
+- 2.1.20: skip when a GUI is present
+- 1.5.4: fails on any hard core value other than 0
+- 4.1.5: routed default awk filter fixed
+- 5.1.x: sshd file tests read ubtu22cis_sshd_config_file
+- 5.1.4: per-list anchored patterns, skip when sshd access lists are unmanaged
+- 5.1.x: sshd config patterns anchored and case-insensitive
+- 5.1.7: ClientAlive values anchored, greater than zero
+- 5.1.16, 5.1.17: MaxAuthTries and MaxSessions ranges corrected
+- 5.2.2: !use_pty check replaces always-pass sudoers.d test
+- 5.2.6: timestamp_timeout 0-15 accepted
+- 5.2.7: su group lookup anchored
+- 5.3.3.1.1: deny range per benchmark
+- 5.3.3.1.2: unlock_time accepts 0 or 900 and above
+- 5.3.3.1.3: root_unlock_time below 60 rejected
+- 5.3.3.2.x: pwquality checks tolerate missing conf.d files
+- 5.3.3.2.2, 5.3.3.3.1: minlen and remember upper ranges fixed
+- 5.4.1.x: skip-reason on disruption_high skips
+- 5.4.2.4: locked root accepted
+- 5.4.2.5: root PATH directory owner and mode checked
+- 5.4.2.6: root umask check per benchmark, .bashrc path fixed
+- 5.4.2.7: system accounts use UID_MIN and valid shells
+- 5.4.3.1: commented nologin line ignored
+- 6.1.1.1.4, 6.1.1.2.x, 6.1.2.x: visible skip by syslog service
+- 6.1.2.5: rsyslog.d read, mail.warn path fixed
+- 6.2.1.3, 6.2.1.4: every grub.cfg entry checked, backlog limit at least 8192
+- 6.2.2.x: auditd.conf settings anchored
+- 6.2.3.x: rules-file patterns anchored with grep -h
+- 6.2.3.x: auid reads min_int_uid
+- 6.2.3.14: command key inside the rule toggle
+- 6.2.3.20: immutable check anchored, last -e line
+- 6.2.4.3: log_group read from active auditd.conf line
+- 6.3.3: AIDE audit tool lines anchored, /usr/sbin accepted
+- 7.1.2: /etc/passwd- tested
+- 7.2.1: every account must be shadowed
+- 7.2.2: empty password pattern fixed
+- 7.2.9: interactive users from valid shells
+- 7.2.10: dot files checked in every interactive home
+- 1.7.1, 5.3.2.x, 5.3.3.3.x, 5.3.3.4.1, 5.4.2.2, 5.4.2.7, 5.4.2.8, 7.2.10: skip with a reason when disruption_high is false
+- 2.1.21: listening port match ends at the port
+- 3.1.1: ipv6.disable=0 on a kernel line fails
+- 3.1.1, 6.2.1.3, 6.2.1.4: memtest entries ignored
+- 6.1.2.8: skip with a reason unless rsyslog
+
 ## October 2026 - QA fixes
 
 - 1.3.1.4 complain mode test made dash-compatible and corrected

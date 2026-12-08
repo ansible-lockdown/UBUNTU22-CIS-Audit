@@ -5,10 +5,10 @@
 file:
   ssh_maxstartups:
     title: 5.1.18 | Ensure sshd MaxStartups is configured
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
-    - '/(?i)^MaxStartups 10:30:60/'
+    - '/(?i)^\s*MaxStartups\s+10:30:60\s*$/'
     meta:
       server: 1
       workstation: 1

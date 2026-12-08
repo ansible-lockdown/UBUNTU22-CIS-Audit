@@ -11,7 +11,9 @@ file:
       - true
       - false
     contents:
-    - {{ .Vars.ubtu22cis_warning_banner }}
+{{- range splitList "\n" (trim .Vars.ubtu22cis_warning_banner) }}
+    - {{ toJSON . }}
+{{- end }}
     - '!/(\\v|\\r|\\m|\\s)/'
     - '!/\/etc\/os-release/'
     - '!/(?i)ubuntu/'
@@ -30,10 +32,8 @@ file:
     path: /etc/pam.d/sshd
     exists: true
     contents:
-    - '/#\s*session\s+optional\s+pam_motd.so\s+motd=/run/motd.dynamic/'
-    - '/#\s*session\s+optional\s+pam_motd.so noupdate/'
-    - '!/^session\s+optional\s+pam_motd.so noupdate/'
-    - '!/^session\s+optional\s+pam_motd.so\s+motd=/run/motd.dynamic/'
+    - '!/^\s*session\s+(required|optional)\s+pam_motd\.so\s+.*\bmotd=\/run\/motd\.dynamic\b/'
+    - '!/^\s*session\s+(required|optional)\s+pam_motd\.so\s+noupdate\b/'
     meta:
       server: 1
       workstation: 1

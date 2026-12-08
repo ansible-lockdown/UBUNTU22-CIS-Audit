@@ -5,7 +5,7 @@
 file:
   ssh_hostbased_auth:
     title: 5.1.10 | Ensure sshd HostbasedAuthentication is disabled
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
     - '/(?i)^HostbasedAuthentication no/'

@@ -5,13 +5,13 @@
 command:
   auditd_space_actions:
     title: 6.2.2.4 | Ensure system warns when audit logs are low on space
-    exec: grep -E "action" /etc/audit/auditd.conf
+    exec: grep -E "space_left_action" /etc/audit/auditd.conf
     exit-status: 0
     stdout:
-    - '/space_left_action\s*=\s*{{ .Vars.ubtu22cis_auditd.space_left_action }}/'
-    - '/space_left_action\s*=\s*(email|exec|single|halt)/'
-    - '/^admin_space_left_action\s*=\s*{{ .Vars.ubtu22cis_auditd.admin_space_left_action }}/'
-    - '/^admin_space_left_action\s*=\s*(single|halt)/'
+    - '/^\s*space_left_action\s*=\s*{{ .Vars.ubtu22cis_auditd.space_left_action }}\b/'
+    - '/^\s*space_left_action\s*=\s*(email|exec|single|halt)\b/'
+    - '/^\s*admin_space_left_action\s*=\s*{{ .Vars.ubtu22cis_auditd.admin_space_left_action }}\b/'
+    - '/^\s*admin_space_left_action\s*=\s*(single|halt)\b/'
     meta:
       server: 2
       workstation: 2

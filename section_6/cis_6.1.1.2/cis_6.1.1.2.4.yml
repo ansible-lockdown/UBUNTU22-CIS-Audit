@@ -6,6 +6,8 @@
 service:
   systemd-journal-remote.service:
     title: 6.1.1.2.4 | Ensure systemd-journal-remote service is not in use | service
+    skip: {{ ne .Vars.ubtu22cis_syslog "journald" }}
+    skip-reason: ubtu22cis_syslog is not journald
     running: false
     # enabled: false  # managed by socket so seen as indirect although not enabled - goss issue
     meta:
@@ -19,6 +21,8 @@ service:
       - AU-12
   systemd-journal-remote.socket:
     title: 6.1.1.2.4 | Ensure systemd-journal-remote service is not in use | socket
+    skip: {{ ne .Vars.ubtu22cis_syslog "journald" }}
+    skip-reason: ubtu22cis_syslog is not journald
     running: false
     enabled: false
     meta:
@@ -33,6 +37,8 @@ service:
 command:
   journald_remote_not_enabled:
     title: 6.1.1.2.4 | Ensure systemd-journal-remote service is not in use | not enabled
+    skip: {{ ne .Vars.ubtu22cis_syslog "journald" }}
+    skip-reason: ubtu22cis_syslog is not journald
     exec: systemctl is-enabled systemd-journal-remote.socket systemd-journal-remote.service 2>/dev/null | grep '^enabled'
     exit-status: 1
     stdout:
@@ -48,6 +54,8 @@ command:
       - AU-12
   journald_remote_not_active:
     title: 6.1.1.2.4 | Ensure systemd-journal-remote service is not in use | not active
+    skip: {{ ne .Vars.ubtu22cis_syslog "journald" }}
+    skip-reason: ubtu22cis_syslog is not journald
     exec: systemctl is-active systemd-journal-remote.socket systemd-journal-remote.service 2>/dev/null | grep '^active'
     exit-status: 1
     stdout:

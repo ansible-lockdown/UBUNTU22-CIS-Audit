@@ -2,10 +2,11 @@
 
 {{ if .Vars.ubtu22cis_level_2 }}
   {{ if .Vars.ubtu22cis_rule_2_1_20 }}
-    {{ if not .Vars.ubtu22cis_xwindow_server }}
 package:
   xwindow_pkg:
     title: 2.1.20 | Ensure X window server services are not in use | pkg removed
+    skip: {{ if or .Vars.ubtu22cis_xwindow_server .Vars.ubtu22cis_desktop_required .Vars.ubtu22cis_gui }}true{{ else }}false{{ end }}
+    skip-reason: X window server, desktop or GUI required (ubtu22cis_xwindow_server, ubtu22cis_desktop_required or ubtu22cis_gui)
     name: xserver-common
     installed: false
     meta:
@@ -15,6 +16,5 @@ package:
       - 2.1.20
       NIST800-53R5:
       - CM-11
-    {{ end }}
   {{ end }}
 {{ end }}

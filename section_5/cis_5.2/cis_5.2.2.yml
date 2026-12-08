@@ -8,7 +8,7 @@ file:
     path: /etc/sudoers
     exists: true
     contents:
-    - '/^Defaults.*\suse_pty/'
+    - '/(?i)^\s*Defaults\s+([^#]+,\s*)?use_pty\b/'
     meta:
       server: 1
       workstation: 1
@@ -18,11 +18,15 @@ file:
       - AC-6
 command:
   pty_sudoers_d:
-    title: 5.2.2 | Ensure sudo commands use pty | sudoers.d
-    exec: "ls -1 /etc/sudoers.d/* > /dev/null 2>&1; if [ '$?' = '0' ]; then grep -c '^Defaults\\s*use_pty' /etc/sudoers.d/*; else echo 99;fi"
-    exit-status: 0
+    title: 5.2.2 | Ensure sudo commands use pty | no !use_pty
+    exec: "grep -rhPsi -- '^\\h*Defaults\\h+([^#\\n\\r]+,\\h*)?!use_pty\\b' /etc/sudoers*"
+    exit-status:
+      or:
+      - 0
+      - 1
+      - 2
     stdout:
-    - '/[0-99]/'
+    - '!/./'
     meta:
       server: 1
       workstation: 1

@@ -5,13 +5,13 @@
 file:
   sshd_clientalive:
     title: 5.1.7 | Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
-    - 'ClientAliveInterval {{ .Vars.ubtu22cis_ssh_aliveinterval }}'
-    - 'ClientAliveCountMax {{ .Vars.ubtu22cis_ssh_countmax }}'
-    - '/ClientAliveInterval [1-9]/'
-    - '/ClientAliveCountMax [0-3]/'
+    - '/(?i)^\s*ClientAliveInterval\s+{{ .Vars.ubtu22cis_ssh_aliveinterval }}\s*$/'
+    - '/(?i)^\s*ClientAliveCountMax\s+{{ .Vars.ubtu22cis_ssh_countmax }}\s*$/'
+    - '/(?i)^\s*ClientAliveInterval\s+[1-9][0-9]*\s*$/'
+    - '/(?i)^\s*ClientAliveCountMax\s+[1-9][0-9]*\s*$/'
     meta:
       server: 1
       workstation: 1

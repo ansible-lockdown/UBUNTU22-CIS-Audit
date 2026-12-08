@@ -9,8 +9,8 @@ command:
     exec: grep -PHs '^\h*(user-db|system-db):' /etc/dconf/profile/*
     exit-status: 0
     stdout:
-    - '/:user-db:user$/'
-    - '/:system-db:{{ .Vars.ubtu22cis_dconf_db_name }}$/'
+    - '/^\/etc\/dconf\/profile\/gdm:user-db:user$/'
+    - '/^\/etc\/dconf\/profile\/gdm:system-db:gdm$/'
     meta:
       server: 1
       workstation: 1
@@ -24,7 +24,7 @@ command:
       - IA-5
   gdm_disable_user:
     title: 1.7.3 | Ensure GDM disable-user-list option is enabled | disable-user-list setting
-    exec: cat /etc/dconf/db/{{ .Vars.ubtu22cis_dconf_db_name }}.d/* 2>/dev/null | grep -E '^\s*disable-user-list\s*='
+    exec: cat /etc/dconf/db/gdm.d/* 2>/dev/null | grep -E '^\s*disable-user-list\s*='
     exit-status: 0
     stdout:
     - '/^disable-user-list=true$/'

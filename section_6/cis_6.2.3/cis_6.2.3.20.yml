@@ -5,10 +5,10 @@
 command:
   auditd_immutable:
     title: 6.2.3.20 | Ensure the audit configuration is immutable
-    exec: 'grep -h -- "-e 2" /etc/audit/rules.d/*.rules'
+    exec: 'grep -h -- "^[[:space:]]*-e[[:space:]]" /etc/audit/rules.d/*.rules | tail -n 1'
     exit-status: 0
     stdout:
-    - '-e 2'
+    - '/^\s*-e\s+2\s*$/'
     meta:
       server: 2
       workstation: 2

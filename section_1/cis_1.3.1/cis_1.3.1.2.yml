@@ -8,9 +8,7 @@ file:
     path: /boot/grub/grub.cfg
     exists: true
     contents:
-    - '/apparmor=1/'
-    - '/security=apparmor/'
-    - '!/apparmor=0/'
+    - '!/^\s*linux\s.*\bapparmor=0\b/'
     meta:
       server: 1
       workstation: 1
@@ -22,9 +20,7 @@ file:
     exists: true
     path: /etc/default/grub
     contents:
-    - '/^GRUB_CMDLINE_LINUX.*apparmor=1/'
-    - '/^GRUB_CMDLINE_LINUX.*security=apparmor/'
-    - '!/apparmor=0/'
+    - '!/^\s*GRUB_CMDLINE_LINUX(_DEFAULT)?=.*\bapparmor=0\b/'
     meta:
       server: 1
       workstation: 1

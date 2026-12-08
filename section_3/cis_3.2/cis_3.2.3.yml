@@ -18,6 +18,20 @@ command:
       NIST800-53R5:
       - CM-7
       CCI: CCI-000381
+  blacklist_rds:
+    title: 3.2.3 | Ensure rds kernel module is not available | deny listed
+    exit-status: 0
+    exec: modprobe --showconfig | grep -P -- '^\h*blacklist\h+rds\b'
+    stdout:
+    - '/^\s*blacklist\s+rds\b/'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 3.2.3
+      NIST800-53R5:
+      - CM-7
+      CCI: CCI-000381
   lsmod_RDS:
     title: 3.2.3 | Ensure rds kernel module is not available | running rds
     exit-status: 1

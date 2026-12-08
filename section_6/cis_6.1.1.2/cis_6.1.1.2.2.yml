@@ -6,6 +6,8 @@
 file:
   journal_remote_configured:
     title: 6.1.1.2.2 | Ensure systemd-journal-upload authentication is configured
+    skip: {{ ne .Vars.ubtu22cis_syslog "journald" }}
+    skip-reason: ubtu22cis_syslog is not journald
     path: /etc/systemd/journal-upload.conf
     exists: true
     contents:

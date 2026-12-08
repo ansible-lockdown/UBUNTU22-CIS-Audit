@@ -1,3 +1,27 @@
+---
+
+# Partitions the role only checks when they exist (1.1.2.1.2 - 1.1.2.1.4 /tmp, 1.1.2.3 - 1.1.2.7 mount options)
+discovery:
+  mount:
+    /tmp:
+      register: tmp_mounted
+      exists: true
+    /home:
+      register: home_mounted
+      exists: true
+    /var:
+      register: var_mounted
+      exists: true
+    /var/tmp:
+      register: var_tmp_mounted
+      exists: true
+    /var/log:
+      register: var_log_mounted
+      exists: true
+    /var/log/audit:
+      register: var_log_audit_mounted
+      exists: true
+
 gossfile:
 # Section 1
   {{ if .Vars.ubtu22cis_section1 }}
@@ -41,15 +65,10 @@ gossfile:
 
 # Section 6
   {{ if .Vars.ubtu22cis_section6 }}
-  # Journald
-  {{ if eq .Vars.ubtu22cis_syslog "journald" }}
+  # Journald and rsyslog: each control skips with a reason when the other logging service is in use
   section_6/cis_6.1.1.1/*.yml: {}
   section_6/cis_6.1.1.2/*.yml: {}
-  {{ end }}
-  {{ if eq .Vars.ubtu22cis_syslog "rsyslog" }}
-  # rsyslog
   section_6/cis_6.1.2/*.yml: {}
-  {{ end }}
   # 6.1.3 logfiles
   section_6/cis_6.1.3/*.yml: {}
   # Auditd and level 2

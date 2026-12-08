@@ -5,6 +5,8 @@
 package:
   rsyslog:
     title: 6.1.2.1 | Ensure rsyslog is installed
+    skip: {{ ne .Vars.ubtu22cis_syslog "rsyslog" }}
+    skip-reason: ubtu22cis_syslog is not rsyslog
     installed: true
     meta:
       server: 1

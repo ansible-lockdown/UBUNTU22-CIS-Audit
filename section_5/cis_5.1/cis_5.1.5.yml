@@ -5,11 +5,11 @@
 file:
   ssh_banner:
     title: 5.1.5 | Ensure sshd Banner is configured | sshd_default
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
-    - 'Banner /etc/issue.net'
-    - '!/^Banner none/'
+    - '/(?i)^\s*Banner\s+\/etc\/issue\.net\s*$/'
+    - '!/(?i)^\s*Banner\s+none\b/'
     meta:
       server: 1
       workstation: 1

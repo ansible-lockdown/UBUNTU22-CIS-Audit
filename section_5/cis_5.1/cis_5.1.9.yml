@@ -5,11 +5,11 @@
 file:
   sshd_gssapiauth:
     title: 5.1.9 | Ensure sshd GSSAPIAuthentication is disabled
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
-    - 'GSSAPIAuthentication no'
-    - '!/^GSSAPIAuthentication yes/'
+    - '/(?i)^\s*GSSAPIAuthentication\s+no\s*$/'
+    - '!/(?i)^\s*GSSAPIAuthentication\s+yes\b/'
     meta:
       server: 2
       workstation: 1

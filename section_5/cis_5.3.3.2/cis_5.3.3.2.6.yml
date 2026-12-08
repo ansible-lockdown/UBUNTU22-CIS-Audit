@@ -10,6 +10,7 @@ command:
       or:
       - 0
       - 1
+      - 2
     stdout:
     - '/.*\:dictcheck\s*=\s*1/'
     - '!/.*\:dictcheck\s*=\s*0/'

@@ -6,12 +6,26 @@
 file:
   gdm_screensaver:
     title: 1.7.4 | Ensure GDM screen locks when the user is idle
-    path: /etc/dconf/db/local.d/00-screensaver
+    path: /etc/dconf/db/{{ .Vars.ubtu22cis_dconf_db_name }}.d/00-screensaver
     exists: true
     contents:
-    - '/^[org/gnome/desktop/session]/'
-    - '/^idle-delay=uint32 (1|[1-9]|[1-7][0-9]{1,2}|900)$/'
+    - '/^\[org\/gnome\/desktop\/session\]$/'
+    - '/^\[org\/gnome\/desktop\/screensaver\]$/'
+    - '/^idle-delay=uint32 ([1-9]|[1-9][0-9]|[1-8][0-9]{2}|900)$/'
     - '/^lock-delay=uint32 [0-5]$/'
+    - '/^lock-enabled=true$/'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 1.7.4
+      NIST800-53R5: NA
+  /etc/dconf/profile/user:
+    title: 1.7.4 | Ensure GDM screen locks when the user is idle | user profile
+    exists: true
+    contents:
+    - '/^user-db:user$/'
+    - '/^system-db:{{ .Vars.ubtu22cis_dconf_db_name }}$/'
     meta:
       server: 1
       workstation: 1

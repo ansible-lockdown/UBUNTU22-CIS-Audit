@@ -5,6 +5,8 @@
 command:
   forward_journald_disabled:
     title: 6.1.1.1.4 | Ensure journald ForwardToSyslog is disabled
+    skip: {{ ne .Vars.ubtu22cis_syslog "journald" }}
+    skip-reason: ubtu22cis_syslog is not journald
     exec: 'systemd-analyze cat-config systemd/journald.conf | grep -Pi -- ''^\h*ForwardToSyslog\h*='' | tail -n 1'
     exit-status: 0
     stdout:

@@ -5,6 +5,8 @@
 service:
   rsyslog:
     title: 6.1.2.2 | Ensure rsyslog service is enabled and active
+    skip: {{ ne .Vars.ubtu22cis_syslog "rsyslog" }}
+    skip-reason: ubtu22cis_syslog is not rsyslog
     running: true
     enabled: true
     meta:

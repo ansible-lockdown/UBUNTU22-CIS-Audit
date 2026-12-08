@@ -17,6 +17,20 @@ command:
       NIST800-53R5:
       - CM-7
       CCI: CCI-000381
+  blacklist_dccp:
+    title: 3.2.1 | Ensure dccp kernel module is not available | deny listed
+    exit-status: 0
+    exec: modprobe --showconfig | grep -P -- '^\h*blacklist\h+dccp\b'
+    stdout:
+    - '/^\s*blacklist\s+dccp\b/'
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 3.2.1
+      NIST800-53R5:
+      - CM-7
+      CCI: CCI-000381
   lsmod_dccp:
     title: 3.2.1 | Ensure dccp kernel module is not available | running dccp
     exit-status: 1

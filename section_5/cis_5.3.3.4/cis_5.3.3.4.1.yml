@@ -5,6 +5,8 @@
 command:
   pam_unix_nullok_pam_configs:
     title: 5.3.3.4.1 | Ensure pam_unix does not include nullok
+    skip: {{ not .Vars.ubtu22cis_disruption_high }}
+    skip-reason: ubtu22cis_disruption_high is false, remediation not applied
     exec: grep -PH -- '^\h*^\h*[^#\n\r]+\h+pam_unix\.so\b' /etc/pam.d/common-password /etc/pam.d/common-auth /etc/pam.d/common-account /etc/pam.d/common-session /etc/pam.d/common-session-noninteractive /usr/share/pam-configs/* | grep -P -- '\bnullok\b'
     exit-status:
       or:

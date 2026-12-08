@@ -6,9 +6,20 @@ command:
   wireless_disabled:
     title: 3.1.2 | Ensure wireless interfaces are not available
     exit-status: 0
-    exec: "find /sys/class/net/*/wireless -type d 2>/dev/null | sed 's|/wireless$||' | while read iface; do cat \"$iface/operstate\" 2>/dev/null; done | grep -qv '^down$' && echo FAIL || echo OK"
+    exec: |
+      l_fail=""
+      for l_w in /sys/class/net/*/wireless; do
+        [ -d "$l_w" ] || continue
+        l_link="${l_w%/wireless}/device/driver/module"
+        [ -e "$l_link" ] || continue
+        l_mname="$(basename "$(readlink -f "$l_link")")"
+        modprobe -n -v "$l_mname" 2>/dev/null | grep -Eq '^[[:space:]]*install /bin/(true|false)' || l_fail="$l_fail $l_mname:loadable"
+        lsmod | grep -q "^$l_mname[[:space:]]" && l_fail="$l_fail $l_mname:loaded"
+        modprobe --showconfig 2>/dev/null | grep -Eq "^[[:space:]]*blacklist[[:space:]]+$l_mname([[:space:]]|$)" || l_fail="$l_fail $l_mname:not_deny_listed"
+      done
+      if [ -n "$l_fail" ]; then echo "FAIL:$l_fail"; else echo OK; fi
     stdout:
-    - '/^OK/'
+    - '/^OK$/'
     - '!/^FAIL/'
     meta:
       server: 1

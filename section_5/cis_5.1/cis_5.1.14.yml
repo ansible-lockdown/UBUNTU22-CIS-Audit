@@ -5,11 +5,11 @@
 file:
   ssh_loglevel:
     title: 5.1.14 | Ensure sshd LogLevel is configured
-    path: /etc/ssh/sshd_config
+    path: {{ .Vars.ubtu22cis_sshd_config_file }}
     exists: true
     contents:
-    - '/LogLevel (VERBOSE|INFO)/'
-    - '!/^LogLevel DEBUG/'
+    - '/(?i)^\s*LogLevel\s+(VERBOSE|INFO)\s*$/'
+    - '!/(?i)^\s*LogLevel\s+DEBUG/'
     meta:
       server: 1
       workstation: 1
@@ -19,5 +19,5 @@ file:
       - AU-3
       - AU-12
       - SI-5
- {{ end }}
+  {{ end }}
 {{ end }}

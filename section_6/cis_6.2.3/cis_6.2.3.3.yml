@@ -5,10 +5,10 @@
 command:
   auditd_sudolog_chg:
     title: 6.2.3.3 | Ensure events that modify the sudo log file are collected | Config
-    exec: grep sudo_log_file /etc/audit/rules.d/*.rules
+    exec: grep -h sudo_log_file /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '-w /var/log/sudo.log -p wa -k sudo_log_file'
+    - '/^\s*-w /var/log/sudo\.log -p wa -k sudo_log_file\s*$/'
     meta:
       server: 2
       workstation: 2

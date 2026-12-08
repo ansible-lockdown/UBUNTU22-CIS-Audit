@@ -5,14 +5,28 @@
 command:
   sshd_access_limited:
     title: 5.1.4 | Ensure sshd access is configured | config
-    exec: grep -Ei "^(Allow|Deny)(Users|Groups)" /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf
+    skip: {{ not .Vars.ubtu22cis_sshd_limited }}
+    skip-reason: sshd access lists are not managed (ubtu22cis_sshd_limited is false)
+    exec: grep -hEi "^\s*(Allow|Deny)(Users|Groups)\s" /etc/ssh/sshd_config {{ .Vars.ubtu22cis_sshd_config_file }} /etc/ssh/sshd_config.d/*.conf
     exit-status:
       or:
       - 0
       - 1
       - 2
     stdout:
-    - "/(?i)({{ if .Vars.ubtu22cis_sshd_allowusers }}allowusers {{ .Vars.ubtu22cis_sshd_allowusers }}{{ end }}|{{ if .Vars.ubtu22cis_sshd_allowgroups }}allowgroups {{ .Vars.ubtu22cis_sshd_allowgroups }}{{ end }}|{{ if .Vars.ubtu22cis_sshd_denyusers }}denyusers {{ .Vars.ubtu22cis_sshd_denyusers }}{{ end }}|{{ if .Vars.ubtu22cis_sshd_denygroups }}denygroups {{ .Vars.ubtu22cis_sshd_denygroups }}{{ end }} )/"
+    - '/(?i)^\s*(Allow|Deny)(Users|Groups)\s+\S+/'
+    {{ if .Vars.ubtu22cis_sshd_allowusers }}
+    - '/(?i)^\s*AllowUsers\s+{{ .Vars.ubtu22cis_sshd_allowusers | toString | trim | regexQuoteMeta | replace "'" "''" }}\s*$/'
+    {{ end }}
+    {{ if .Vars.ubtu22cis_sshd_allowgroups }}
+    - '/(?i)^\s*AllowGroups\s+{{ .Vars.ubtu22cis_sshd_allowgroups | toString | trim | regexQuoteMeta | replace "'" "''" }}\s*$/'
+    {{ end }}
+    {{ if .Vars.ubtu22cis_sshd_denyusers }}
+    - '/(?i)^\s*DenyUsers\s+{{ .Vars.ubtu22cis_sshd_denyusers | toString | trim | regexQuoteMeta | replace "'" "''" }}\s*$/'
+    {{ end }}
+    {{ if .Vars.ubtu22cis_sshd_denygroups }}
+    - '/(?i)^\s*DenyGroups\s+{{ .Vars.ubtu22cis_sshd_denygroups | toString | trim | regexQuoteMeta | replace "'" "''" }}\s*$/'
+    {{ end }}
     meta:
       server: 1
       workstation: 1

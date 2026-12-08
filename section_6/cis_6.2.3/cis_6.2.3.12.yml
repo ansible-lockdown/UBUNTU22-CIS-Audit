@@ -5,11 +5,11 @@
 command:
   auditd_logins_cnf:
     title: 6.2.3.12 | Ensure login and logout events are collected | Config
-    exec: grep -R --include="*.rules" logins /etc/audit/rules.d/
+    exec: grep -Rh --include="*.rules" logins /etc/audit/rules.d/
     exit-status: 0
     stdout:
-    - '/.*\:-w /var/run/faillock -p wa -k logins/'
-    - '/.*\:-w /var/log/lastlog -p wa -k logins/'
+    - '/^\s*-w /var/run/faillock -p wa -k logins/'
+    - '/^\s*-w /var/log/lastlog -p wa -k logins/'
     meta:
       server: 2
       workstation: 2

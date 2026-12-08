@@ -14,6 +14,16 @@ ubtu22cis_section7: true
 
 ubtu22cis_level_1: true
 ubtu22cis_level_2: true
+# CIS profile for controls whose level differs by profile.
+# run_audit.sh sets it: Server, or Workstation with -w
+system_type: Server
+
+# Lowest UID of an interactive user (the role bridges the discovered UID_MIN)
+min_int_uid: 1000
+
+# sshd configuration file the role manages, and whether sshd access lists (5.1.4) are managed
+ubtu22cis_sshd_config_file: /etc/ssh/sshd_config
+ubtu22cis_sshd_limited: false
 
 
 #  to enable rules that may have IO impact on a system e.g. full filesystem scans or CPU heavy
@@ -457,6 +467,8 @@ ubtu22cis_ipv6_required: false
 # This variable governs, whether CIS rules regarding GDM
 # and X-Windows are carried out.
 ubtu22cis_desktop_required: false
+# Graphical/Gnome interface present (role discovers it in prelim)
+ubtu22cis_gui: false
 
 ## Section 1
 
@@ -490,7 +502,7 @@ ubtu22cis_ptrace_scope: 1
 # Noe that the banner text must not contain the below items in order to be
 # compliant with CIS: \m, \r, \s, \v or references to the OS platform
 ubtu22cis_warning_banner: |
-        Authorized uses only. All activity may be monitored and reported.
+        Authorized users only. All activity may be monitored and reported.
 
 # This variable governs, whether dynamic motd is disabled (as required by control 1.7.1)
 ubtu22cis_disable_dynamic_motd: true
@@ -656,7 +668,7 @@ ubtu22cis_sshd_allowgroups: ""
 # for users whose user name matches one of the patterns. This is done
 # by setting the value of `DenyUsers` option in `/etc/ssh/sshd_config` file.
 # If an USER@HOST format will be used, the specified user will be restricted only on that particular host.
-ubtu22cis_sshd_denyusers: ""
+ubtu22cis_sshd_denyusers: "nobody"
 
 # This variable, if specified, configures a list of GROUP name patterns, separated by spaces,
 # to prevent SSH access for users whose primary group or supplementary group list matches one of the patterns. This is done
@@ -714,7 +726,7 @@ ubtu22cis_ssh_weak_kex:
   - diffie-hellman-group14-sha1
   - diffie-hellman-group-exchange-sha1
 
-ubtu22cis_ssh_aliveinterval: 300
+ubtu22cis_ssh_aliveinterval: 15
 ubtu22cis_ssh_countmax: 3
 ## PAM
 ubtu22cis_pam_password:
