@@ -20,10 +20,10 @@ file:
 command:
   sugroup_etc_group:
     title: 5.2.7 | Ensure access to the su command is restricted
-    exec: grep '^{{ .Vars.ubtu22cis_sugroup }}:' /etc/group | awk -F':' '{print $NF}'
+    exec: grep '^{{ .Vars.ubtu22cis_sugroup }}:' /etc/group
     exit-status: 0
     stdout:
-    - '!/^[a-zA-Z]/'
+    - '/^{{ .Vars.ubtu22cis_sugroup }}:[^:]*:[0-9]+:{{ range $i, $m := index .Vars "ubtu22cis_sugroup_members" }}{{ if $i }},{{ end }}{{ $m | toString | regexQuoteMeta }}{{ end }}$/'
     meta:
       server: 1
       workstation: 1

@@ -10,6 +10,7 @@
 - goss.yml: section 6.1.x included for journald and rsyslog
 - vars/CIS.yml: system_type, min_int_uid, sshd_config_file, sshd_limited, gui
 - vars/CIS.yml: sshd aliveinterval 15, denyusers nobody, banner text
+- vars/CIS.yml: generated from the role defaults
 - CONTRIBUTING.md added, README Contributing section
 - README: syver config and links
 - 1.1.2.x: mount option tests skip with a reason when the partition is absent
@@ -58,6 +59,7 @@
 - 5.2.4: continuation lines joined
 - 5.2.6: timestamp_timeout 0-15 accepted
 - 5.2.7: su group lookup anchored
+- 5.2.7: su group members compared with ubtu22cis_sugroup_members
 - 5.3.3.1.1: deny range per benchmark
 - 5.3.3.1.2: unlock_time accepts 0 or 900 and above
 - 5.3.3.1.3: root_unlock_time below 60 rejected

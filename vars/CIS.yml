@@ -1,5 +1,5 @@
 ## metadata for Audit benchmark
-benchmark_version: '3.0.0'
+benchmark_version: v3.0.0
 
 #  timeout for each command to run where set - default = 10seconds/10000ms
 timeout_ms: 120000
@@ -752,6 +752,8 @@ ubtu22cis_sudoers_exclude_nopasswd_list:
 
 # set sugroup if differs from wheel
 ubtu22cis_sugroup: nosugroup
+# members allowed in that group
+ubtu22cis_sugroup_members: []
 
 # sudo log file, 5.2.3 and 6.2.3.3
 ubtu22_varlog_location: "/var/log/sudo.log"
@@ -767,7 +769,7 @@ ubtu22cis_syslog: 'journald'
 
 #### remote and destination log server name
 ubtu22cis_remote_log_server: false
-ubtu22cis_remote_log_host: logagg.example.com
+ubtu22cis_remote_log_host: 192.168.2.100
 ubtu22cis_remote_log_port: 514
 ubtu22cis_remote_log_protocol: tcp
 ubtu22cis_remote_log_retrycount: 100
