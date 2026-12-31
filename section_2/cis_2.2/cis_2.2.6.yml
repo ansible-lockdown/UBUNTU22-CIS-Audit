@@ -15,6 +15,17 @@ package:
       NIST800-53R5:
       - CM-7
       - CM-11
+  tnftp_client:
+    title: 2.2.6 | Ensure ftp client is not installed | tnftp
+    installed: false
+    name: tnftp
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID: 2.2.6
+      NIST800-53R5:
+      - CM-7
+      - CM-11
     {{ end }}
   {{ end }}
 {{ end }}

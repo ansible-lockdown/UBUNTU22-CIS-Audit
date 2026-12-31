@@ -8,9 +8,8 @@ file:
     path: /etc/login.defs
     exists: true
     contents:
-    - '/^PASS_MIN_DAYS\s{{ .Vars.ubtu22cis_pass.min_days }}/'
-    - '/^PASS_MIN_DAYS\s([1-9]|[1-9][0-9]{2,})/'
-    - '!/^PASS_MIN_DAYS\s*(-[1-9]|0)/'
+    - '/^\s*PASS_MIN_DAYS\s+0*[1-9]\d*\s*$/'
+    - '!/^\s*PASS_MIN_DAYS\s+(0+|-\d+)(\s|$)/'
     meta:
       server: 2
       workstation: 2

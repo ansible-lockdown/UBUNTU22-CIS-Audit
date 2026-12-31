@@ -8,7 +8,7 @@ command:
     exec: useradd -D | grep INACTIVE
     exit-status: 0
     stdout:
-    - '/^INACTIVE=([1-9]|[1-3][0-9]|4[0-5])$/'
+    - '/^INACTIVE=([0-9]|[1-3][0-9]|4[0-5])$/'
     - '!/INACTIVE=(-1|4[6-9]|[5-9][0-9]{1,})/'
     meta:
       server: 1

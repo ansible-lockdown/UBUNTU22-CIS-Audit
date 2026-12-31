@@ -5,12 +5,23 @@
 command:
   check_timeout:
     title: 5.4.3.2 | Ensure default user shell timeout is configured
-    exec: 'grep TMOUT /etc/profile.d/*.sh /etc/profile /etc/profile.d/*.sh| cut -d ":" -f2'
+    exec: |
+      for l_file in $(printf '%s\n' /etc/profile /etc/bash.bashrc /etc/profile.d/*.sh {{ or (index .Vars "ubtu22cis_shell_session_file") "/etc/profile.d/tmout.sh" }} | sort -u); do
+        [ -f "$l_file" ] || continue
+        l_value="$(grep -Po -- '^([^#\n\r]+)?\bTMOUT=\K\d+' "$l_file" | sort -n | tail -n 1)"
+        [ -n "$l_value" ] || continue
+        l_state=OK
+        { [ "$l_value" -gt 0 ] && [ "$l_value" -le 900 ]; } || l_state="BAD value"
+        grep -Pq -- '^\h*(typeset\h+-xr\h+TMOUT=\d+|([^#\n\r]+)?\breadonly\h+TMOUT\b)' "$l_file" || l_state="BAD readonly"
+        grep -Pq -- '^\h*(typeset\h+-xr\h+TMOUT=\d+|([^#\n\r]+)?\bexport\b([^#\n\r]+\b)?TMOUT\b)' "$l_file" || l_state="BAD export"
+        echo "$l_state: $l_file TMOUT=$l_value"
+      done
+      echo "scan_done"
     exit-status: 0
     stdout:
-    - '/^(readonly |)TMOUT/'
-    - '/TMOUT=([1-8][0-9]{0,2}|900)$/'
-    - '/export TMOUT/'
+    - '/^scan_done$/'
+    - '/^OK: /'
+    - '!/^BAD/'
     meta:
       server: 1
       workstation: 1

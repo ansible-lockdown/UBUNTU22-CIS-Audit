@@ -6,7 +6,7 @@ command:
   nopasswd_sudoers_d:
     title: 5.2.4 | Ensure users must provide password for escalation
     exec: |
-      grep -rhs -- '^[^#]*NOPASSWD' /etc/sudoers /etc/sudoers.d | awk '$1 !~ /^(#{{ range .Vars.ubtu22cis_sudoers_exclude_nopasswd_list }}|{{ . }}{{ end }})$/ {print "FAIL: " $0}'
+      find /etc/sudoers /etc/sudoers.d -type f -exec sed -s -e ':a' -e '/\\$/{N;s/\\\n/ /;ba' -e '}' {} + | grep -- '^[^#]*NOPASSWD' | awk '$0 !~ /^[ \t]*(#{{ range .Vars.ubtu22cis_sudoers_exclude_nopasswd_list }}|{{ . }}{{ end }})[ \t,]/ {print "FAIL: " $0}'
       echo "scan_done"
     exit-status: 0
     stdout:

@@ -3,10 +3,22 @@
 {{ if .Vars.ubtu22cis_level_1 }}
   {{ if .Vars.ubtu22cis_rule_2_4_2_1 }}
 file:
-  at_deny_absent:
-    title: 2.4.2.1 | Ensure access to at is configured
+  at_deny_users:
+    title: 2.4.2.1 | Ensure access to at is configured | deny file
+    skip: {{ not .Discovered.at_installed }}
+    skip-reason: at is not installed
     path: /etc/at.deny
-    exists: false
+    exists:
+      or:
+      - true
+      - false
+    owner: root
+    group:
+      or:
+      - root
+      - daemon
+    mode:
+      match-regexp: '^0[0246][04]0$'
     meta:
       server: 1
       workstation: 1
@@ -15,15 +27,19 @@ file:
       NIST800-53R5:
       - AC-3
       - MP-2
-  /etc/at.allow:
-    title: 2.4.2.1 | Ensure access to at is configured
+  at_allow_users:
+    title: 2.4.2.1 | Ensure access to at is configured | allow file
+    skip: {{ not .Discovered.at_installed }}
+    skip-reason: at is not installed
+    path: /etc/at.allow
     exists: true
     owner: root
-    group: root
-    mode:
+    group:
       or:
-      - '0640'
-      - '0600'
+      - root
+      - daemon
+    mode:
+      match-regexp: '^0[0246][04]0$'
     meta:
       server: 1
       workstation: 1

@@ -5,7 +5,8 @@
 kernel-param:
   kernel.yama.ptrace_scope:
     title: 1.5.2 | Ensure ptrace_scope is configured | sysctl_live
-    value: '{{ .Vars.ubtu22cis_ptrace_scope }}'
+    value:
+      match-regexp: '^[{{ .Vars.ubtu22cis_ptrace_scope }}-3]$'
     meta:
       server: 1
       workstation: 1

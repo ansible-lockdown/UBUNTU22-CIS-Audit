@@ -8,7 +8,7 @@ command:
     exec: grep -h sudo_log_file /etc/audit/rules.d/*.rules
     exit-status: 0
     stdout:
-    - '/^\s*-w /var/log/sudo\.log -p wa -k sudo_log_file\s*$/'
+    - '/^\s*-w {{ .Vars.ubtu22_varlog_location }} -p wa -k sudo_log_file\s*$/'
     meta:
       server: 2
       workstation: 2
@@ -20,7 +20,7 @@ command:
     exec: auditctl -l | grep sudo_log_file
     exit-status: 0
     stdout:
-    - '-w /var/log/sudo.log -p wa -k sudo_log_file'
+    - '-w {{ .Vars.ubtu22_varlog_location }} -p wa -k sudo_log_file'
     meta:
       server: 2
       workstation: 2

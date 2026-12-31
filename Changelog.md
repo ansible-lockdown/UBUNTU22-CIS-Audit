@@ -17,6 +17,7 @@
 - 1.1.2.1.2-4: /tmp options read from tmp.mount when not in fstab
 - 1.1.1.9, 1.1.1.11, 1.7.6, 1.7.7, 2.1.1, 2.1.2, 2.1.11, 3.1.3: audit gates follow the Server level
 - 1.3.1.2: audit checks apparmor=0 absent only
+- 1.5.2: running ptrace_scope passes at the configured value or stricter
 - 1.5.6: apport defaults file optional once the package is removed
 - 1.6.1: banner trimmed and split per line; dynamic motd check matches active lines only
 - 1.7.4, 1.7.6, 1.7.8: dconf headers escaped, db name from variable
@@ -40,6 +41,9 @@
 - 1.7.4: lock-enabled and user profile checked
 - 1.7.5: lock-enabled lock checked
 - 2.1.20: skip when a GUI is present
+- 2.2.6: tnftp tested
+- 2.4.1.9: group crontab accepted, cron.deny permissions tested
+- 2.4.2.1: group daemon accepted, at.deny permissions tested, skip when at is not installed
 - 1.5.4: fails on any hard core value other than 0
 - 4.1.5: routed default awk filter fixed
 - 5.1.x: sshd file tests read ubtu22cis_sshd_config_file
@@ -49,30 +53,47 @@
 - 5.1.16, 5.1.17: MaxAuthTries and MaxSessions ranges corrected
 - 5.2.2: !use_pty check replaces always-pass sudoers.d test
 - 5.2.4: ubtu22cis_sudoers_exclude_nopasswd_list users excluded, commented lines ignored
+- 5.2.3: log file read from sudoers files at any path
+- 5.2.4: continuation lines joined
 - 5.2.6: timestamp_timeout 0-15 accepted
 - 5.2.7: su group lookup anchored
 - 5.3.3.1.1: deny range per benchmark
 - 5.3.3.1.2: unlock_time accepts 0 or 900 and above
 - 5.3.3.1.3: root_unlock_time below 60 rejected
 - 5.3.3.2.x: pwquality checks tolerate missing conf.d files
+- 5.3.3.2.3: any compliant class or credit setting accepted
 - 5.3.3.2.2, 5.3.3.3.1: minlen and remember upper ranges fixed
 - 5.4.1.x: skip-reason on disruption_high skips
+- 5.4.1.1-3: benchmark ranges, not the role value
+- 5.4.1.6: accounts with a password hash only
 - 5.4.2.4: locked root accepted
 - 5.4.2.5: root PATH directory owner and mode checked
 - 5.4.2.6: root umask check per benchmark, .bashrc path fixed
 - 5.4.2.7: system accounts use UID_MIN and valid shells
 - 5.4.3.1: commented nologin line ignored
+- 5.4.3.2: timeout value, readonly and export checked per file
 - 6.1.1.1.4, 6.1.1.2.x, 6.1.2.x: visible skip by syslog service
 - 6.1.2.5: rsyslog.d read, mail.warn path fixed
+- 6.1.2.6, 6.1.2.7: skip with a reason on a log server
+- 6.1.2.7: spaced and legacy receive settings found
 - 6.2.1.3, 6.2.1.4: every grub.cfg entry checked, backlog limit at least 8192
 - 6.2.2.x: auditd.conf settings anchored
 - 6.2.3.x: rules-file patterns anchored with grep -h
 - 6.2.3.x: auid reads min_int_uid
+- 6.2.3.3: sudo log path from the role setting
 - 6.2.3.14: command key inside the rule toggle
 - 6.2.3.20: immutable check anchored, last -e line
+- 6.2.4.1-6.2.4.4: fail when auditd.conf sets no log directory
 - 6.2.4.3: log_group read from active auditd.conf line
 - 6.3.3: AIDE audit tool lines anchored, /usr/sbin accepted
 - 7.1.2: /etc/passwd- tested
+- 7.1.8: missing /etc/gshadow- accepted
+- 7.1.10: opasswd.old tested
+- 7.1.11, 7.1.12: benchmark mount filter, container storage skipped
+- 7.1.12: subuid and subgid ranges skipped
+- 7.1.11-7.1.13: skip with a reason when run_heavy_tests is false
+- 1.2.1.1: no longer tied to run_heavy_tests
+- unused legacy_boot removed
 - 7.2.1: every account must be shadowed
 - 7.2.2: empty password pattern fixed
 - 7.2.9: interactive users from valid shells

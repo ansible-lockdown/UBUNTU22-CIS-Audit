@@ -1,6 +1,7 @@
 ---
 
 # Partitions the role only checks when they exist (1.1.2.1.2 - 1.1.2.1.4 /tmp, 1.1.2.3 - 1.1.2.7 mount options)
+# at is only configured when it is installed (2.4.2.1)
 discovery:
   mount:
     /tmp:
@@ -21,6 +22,10 @@ discovery:
     /var/log/audit:
       register: var_log_audit_mounted
       exists: true
+  package:
+    at:
+      register: at_installed
+      installed: true
 
 gossfile:
 # Section 1
