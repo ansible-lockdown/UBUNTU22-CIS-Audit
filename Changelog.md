@@ -18,6 +18,7 @@
 - 1.1.1.9, 1.1.1.11, 1.7.6, 1.7.7, 2.1.1, 2.1.2, 2.1.11, 3.1.3: audit gates follow the Server level
 - 1.3.1.2: audit checks apparmor=0 absent only
 - 1.5.2: running ptrace_scope passes at the configured value or stricter
+- 5.3.3.2.1: difok values of 10 and above pass
 - 1.5.6: apport defaults file optional once the package is removed
 - 1.6.1: banner trimmed and split per line; dynamic motd check matches active lines only
 - 1.7.4, 1.7.6, 1.7.8: dconf headers escaped, db name from variable
