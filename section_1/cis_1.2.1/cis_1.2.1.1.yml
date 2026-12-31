@@ -1,8 +1,7 @@
 ---
 
-{{ if .Vars.run_heavy_tests }}
-  {{ if .Vars.ubtu22cis_level_1 }}
-    {{ if .Vars.ubtu22cis_rule_1_2_1_1 }}
+{{ if .Vars.ubtu22cis_level_1 }}
+  {{ if .Vars.ubtu22cis_rule_1_2_1_1 }}
 command:
   gpg_keys_list:
     title: 1.2.1.1 | Ensure GPG keys are configured | Manual
@@ -16,6 +15,5 @@ command:
       CIS_ID:
       - 1.2.1.1
       NIST800-53R5: SI-2
-    {{ end }}
   {{ end }}
 {{ end }}

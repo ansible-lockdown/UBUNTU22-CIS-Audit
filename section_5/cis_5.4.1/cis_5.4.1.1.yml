@@ -8,9 +8,8 @@ file:
     path: /etc/login.defs
     exists: true
     contents:
-    - '/^PASS_MAX_DAYS\s*{{ .Vars.ubtu22cis_pass.max_days }}/'
-    - '!/^PASS_MAX_DAYS\s*(36[6-9]|[4-9][0-9][0-9]|[1-9][0-9]{3,})/'
-    - '!/^PASS_MAX_DAYS\s*-1/'
+    - '/^\s*PASS_MAX_DAYS\s+0*[1-9]\d*\s*$/'
+    - '!/^\s*PASS_MAX_DAYS\s+(0+|-\d+|0*(36[6-9]|3[7-9]\d|[4-9]\d\d|[1-9]\d{3,}))(\s|$)/'
     meta:
       server: 1
       workstation: 1

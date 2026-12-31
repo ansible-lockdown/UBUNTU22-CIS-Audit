@@ -24,5 +24,26 @@ file:
       NIST800-53R5:
       - AC-3
       - MP-2
+  etc_security_opasswd_old_perms:
+    title: 7.1.10 | Ensure access to /etc/security/opasswd is configured | opasswd.old
+    path: /etc/security/opasswd.old
+    exists:
+      or:
+      - true
+      - false
+    owner: root
+    group: root
+    mode:
+      or:
+      - "0600"
+      - "0400"
+    meta:
+      server: 1
+      workstation: 1
+      CIS_ID:
+      - 7.1.10
+      NIST800-53R5:
+      - AC-3
+      - MP-2
   {{ end }}
 {{ end }}

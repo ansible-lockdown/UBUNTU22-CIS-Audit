@@ -1,19 +1,36 @@
 ---
 
 {{ if .Vars.ubtu22cis_level_1 }}
-  {{ if .Vars.run_heavy_tests }}
-    {{ if .Vars.ubtu22cis_rule_7_1_12 }}
+  {{ if .Vars.ubtu22cis_rule_7_1_12 }}
 command:
-  unowned_dirs:
+  unowned_ungrouped_dirs:
     title: 7.1.12 | Ensure no files or directories without an owner and a group exist
-    exec: "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -nouser -o -nogroup | grep -v journal-upload"
-    exit-status:
-      or:
-      - 0
-      - 1
+    skip: {{ not .Vars.run_heavy_tests }}
+    skip-reason: run_heavy_tests is false
+    exec: |
+      set -f
+      ux=""; gx=""
+      for f in uid gid; do
+        [ -r "/etc/sub$f" ] || continue
+        while IFS=: read -r _n s c || [ -n "$_n" ]; do
+          case "$s" in ''|*[!0-9]*) continue ;; esac
+          case "$c" in ''|*[!0-9]*) continue ;; esac
+          [ "$s" -gt 0 ] || continue
+          r="! ( -$f +$((s-1)) -$f -$((s+c)) )"
+          if [ "$f" = uid ]; then ux="$ux $r"; else gx="$gx $r"; fi
+        done < "/etc/sub$f"
+      done
+      findmnt -Dkerno fstype,target | awk '($1 !~ /^[[:space:]]*(nfs|proc|cifs|smb|vfat|iso9660|efivarfs|selinuxfs)/ && $2 !~ /^\/run\/user\//){print $2}' | while IFS= read -r l_mount; do
+        find "$l_mount" -mount -xdev \( -path "*/containers/storage/*" -o -path "*/containerd/*" -o -path "*/kubelet/*" -o -path "*/docker/*" -o -path "/sys/*" -o -path "/snap/*" -o -path "/boot/efi/*" \) -prune -o {{ with index .Vars "ubtu22cis_exclude_unowned_search_path" }}{{ . }}{{ end }} \( -type f -o -type d \) \( \( -nouser $ux -printf 'FAIL: unowned %p\n' \) , \( -nogroup $gx -printf 'FAIL: ungrouped %p\n' \) \)
+      done
+      echo "scan_done"
+    exit-status: 0
+    stderr:
+    - '!/(unknown predicate|invalid|paths must precede|unknown option|missing argument)/'
     timeout: {{ .Vars.timeout_ms }}
     stdout:
-    - '!/./'
+    - '/^scan_done$/'
+    - '!/^FAIL:/'
     meta:
       server: 1
       workstation: 1
@@ -22,6 +39,5 @@ command:
       NIST800-53R5:
       - AC-3
       - MP-2
-    {{ end }}
   {{ end }}
 {{ end }}

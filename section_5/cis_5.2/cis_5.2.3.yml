@@ -5,11 +5,13 @@
 command:
   log_sudoers_d:
     title: 5.2.3 | Ensure sudo log file exists | sudoers.d
-    exec: 'grep -Ec "^Defaults.*logfile=(\"|)/var/log/.*\.log(\"|)" /etc/sudoers /etc/sudoers.d/*'
+    exec: grep -rhPs -- '^\h*Defaults\h+([^#\n\r]+,\h*)?logfile\h*=\h*"?/' /etc/sudoers /etc/sudoers.d
     exit-status:
-      lt: 3
+      or:
+      - 0
+      - 2
     stdout:
-    - '/.*:[1:99]/'
+    - '/logfile/'
     meta:
       server: 1
       workstation: 1

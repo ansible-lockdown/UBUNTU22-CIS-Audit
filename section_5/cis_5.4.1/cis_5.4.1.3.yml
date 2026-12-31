@@ -8,8 +8,8 @@ file:
     path: /etc/login.defs
     exists: true
     contents:
-    - '/^PASS_WARN_AGE\s*{{ .Vars.ubtu22cis_pass.warn_age }}/'
-    - '!/^PASS_WARN_AGE\s*[1-6]/'
+    - '/^\s*PASS_WARN_AGE\s+0*([7-9]|[1-9]\d+)\s*$/'
+    - '!/^\s*PASS_WARN_AGE\s+(0*[0-6]|-\d+)(\s|$)/'
     meta:
       server: 1
       workstation: 1

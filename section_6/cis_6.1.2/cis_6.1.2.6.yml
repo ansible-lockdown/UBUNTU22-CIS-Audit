@@ -2,12 +2,11 @@
 
 {{ if .Vars.ubtu22cis_level_1 }}
   {{ if .Vars.ubtu22cis_rule_6_1_2_6 }}
-    {{ if not .Vars.ubtu22cis_remote_log_server }}
 command:
   remote_syslog:
     title: 6.1.2.6 | Ensure rsyslog is configured to send logs to a remote log host
-    skip: {{ ne .Vars.ubtu22cis_syslog "rsyslog" }}
-    skip-reason: ubtu22cis_syslog is not rsyslog
+    skip: {{ or (ne .Vars.ubtu22cis_syslog "rsyslog") .Vars.ubtu22cis_remote_log_server }}
+    skip-reason: ubtu22cis_syslog is not rsyslog, or the host is a log server
     exec: 'grep -E "action.*omfwd.*target" /etc/rsyslog.conf /etc/rsyslog.d/*.conf'
     exit-status:
       or:
@@ -23,6 +22,5 @@ command:
       - 6.1.2.6
       NIST800-53R5:
       - AU-6
-    {{ end }}
   {{ end }}
 {{ end }}

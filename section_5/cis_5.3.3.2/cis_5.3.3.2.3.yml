@@ -12,11 +12,8 @@ command:
       - 1
       - 2
     stdout:
-    - '/.*\:minclass\s*=\s*([1-9]|[1-9][0-9])/'
-    - '/.*\:ucredit\s*=\s*(0|-\d)/'
-    - '/.*\:lcredit\s*=\s*(0|-\d)/'
-    - '/.*\:dcredit\s*=\s*(0|-\d)/'
-    - '/.*\:ocredit\s*=\s*(0|-\d)/'
+    - '/:\s*(minclass\s*=\s*[1-9]|[dulo]credit\s*=\s*-[1-9])/'
+    - '!/:\s*[dulo]credit\s*=\s*\+?0*[1-9]/'
     meta:
       server: 1
       workstation: 1
